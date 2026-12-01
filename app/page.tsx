@@ -10,17 +10,25 @@ import { FAQ } from "./components/FAQ";
 import { Waitlist } from "./components/Waitlist";
 import { Footer } from "./components/Footer";
 
+function GradientLine() {
+  return <div className="gradient-line mx-auto max-w-5xl" />;
+}
+
 export default function Home() {
   return (
     <>
       <NoiseTexture />
       <Hero />
+      <GradientLine />
       <Problem />
       <HowItWorks />
+      <GradientLine />
       <WhoItsFor />
       <TenantBenefit />
+      <GradientLine />
       <LiveDemo />
       <WhyDory />
+      <GradientLine />
       <FAQ />
       <Waitlist />
       <Footer />

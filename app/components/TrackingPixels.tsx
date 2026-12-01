@@ -1,14 +1,45 @@
 "use client";
 
 import Script from "next/script";
+import { useState, useEffect } from "react";
 
 const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID;
 
 export function TrackingPixels() {
+  const [consented, setConsented] = useState(false);
+
+  useEffect(() => {
+    const consent = localStorage.getItem("dory-cookie-consent");
+    if (consent === "accepted") {
+      setConsented(true);
+    }
+
+    // Listen for consent changes (from CookieConsent component)
+    function onStorage(e: StorageEvent) {
+      if (e.key === "dory-cookie-consent" && e.newValue === "accepted") {
+        setConsented(true);
+      }
+    }
+    window.addEventListener("storage", onStorage);
+
+    // Also listen for custom event (same-tab consent)
+    function onConsent() {
+      setConsented(true);
+    }
+    window.addEventListener("dory-consent-accepted", onConsent);
+
+    return () => {
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener("dory-consent-accepted", onConsent);
+    };
+  }, []);
+
+  if (!consented) return null;
+
   return (
     <>
-      {/* Meta Pixel */}
+      {/* Meta Pixel — only after consent */}
       {META_PIXEL_ID && (
         <>
           <Script id="meta-pixel" strategy="afterInteractive">
@@ -37,7 +68,7 @@ export function TrackingPixels() {
         </>
       )}
 
-      {/* Google Ads gtag */}
+      {/* Google Ads gtag — only after consent */}
       {GOOGLE_ADS_ID && (
         <>
           <Script

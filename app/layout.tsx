@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { TrackingPixels } from "./components/TrackingPixels";
 import { CookieConsent } from "./components/CookieConsent";
+import { SmoothScroll } from "./components/SmoothScroll";
+import { LocaleProvider } from "@/lib/i18n";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -54,9 +56,13 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <TrackingPixels />
-        {children}
-        <CookieConsent />
+        <LocaleProvider>
+          <TrackingPixels />
+          <SmoothScroll>
+            {children}
+          </SmoothScroll>
+          <CookieConsent />
+        </LocaleProvider>
       </body>
     </html>
   );

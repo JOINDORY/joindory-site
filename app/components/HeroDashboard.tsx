@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 import { Building2, Wrench, DollarSign, Users, BarChart3, Settings, ChevronRight } from "lucide-react";
+import { useLocale } from "@/lib/i18n";
 
 const properties = [
   {
@@ -42,14 +43,34 @@ const properties = [
   },
 ];
 
-const sidebarItems = [
-  { icon: BarChart3, label: "Dashboard", active: true },
-  { icon: Building2, label: "Properties", active: false },
-  { icon: Users, label: "Tenants", active: false },
-  { icon: DollarSign, label: "Payments", active: false },
-  { icon: Wrench, label: "Maintenance", active: false },
-  { icon: Settings, label: "Settings", active: false },
-];
+const sidebarItems = {
+  en: [
+    { icon: BarChart3, label: "Dashboard", active: true },
+    { icon: Building2, label: "Properties", active: false },
+    { icon: Users, label: "Tenants", active: false },
+    { icon: DollarSign, label: "Payments", active: false },
+    { icon: Wrench, label: "Maintenance", active: false },
+    { icon: Settings, label: "Settings", active: false },
+  ],
+  fr: [
+    { icon: BarChart3, label: "Tableau de bord", active: true },
+    { icon: Building2, label: "Propri\u00e9t\u00e9s", active: false },
+    { icon: Users, label: "Locataires", active: false },
+    { icon: DollarSign, label: "Paiements", active: false },
+    { icon: Wrench, label: "Entretien", active: false },
+    { icon: Settings, label: "Param\u00e8tres", active: false },
+  ],
+};
+
+const statLabels = {
+  en: ["Total Doors", "Collected", "Occupancy", "Open Tickets"],
+  fr: ["Total portes", "Collect\u00e9", "Occupation", "Billets ouverts"],
+};
+
+const dashboardTitle = { en: "Dashboard", fr: "Tableau de bord" };
+const propertiesLabel = { en: "Properties", fr: "Propri\u00e9t\u00e9s" };
+const propertiesCount = { en: "4 properties", fr: "4 propri\u00e9t\u00e9s" };
+const thisMonth = { en: "this month", fr: "ce mois" };
 
 function useCountUp(end: number, duration: number, start: boolean) {
   const [value, setValue] = useState(0);
@@ -114,14 +135,19 @@ export function HeroDashboard() {
     return "$" + n.toLocaleString("en-CA");
   }, []);
 
+  const { locale } = useLocale();
+  const items = sidebarItems[locale];
+  const labels = statLabels[locale];
+
   return (
     <div ref={ref} className="relative mt-16 lg:mt-20">
-      {/* Glow behind dashboard */}
-      <div className="absolute -inset-16 bg-brand-deep/8 blur-[120px] rounded-full animate-glow-pulse" />
-      <div className="absolute -inset-8 bg-brand-sky/5 blur-[80px] rounded-full animate-glow-drift" />
+      {/* Glow behind dashboard — dramatic blue halo */}
+      <div className="absolute -inset-24 bg-brand-deep/12 blur-[150px] rounded-full animate-glow-pulse" />
+      <div className="absolute -inset-16 bg-brand-core/8 blur-[100px] rounded-full animate-glow-drift" />
+      <div className="absolute -inset-8 bg-brand-sky/6 blur-[80px] rounded-full" />
 
       <div
-        className="relative rounded-2xl overflow-hidden border border-black/[0.08] bg-white shadow-xl shadow-brand-deep/[0.06]"
+        className="relative rounded-2xl overflow-hidden border border-black/[0.08] bg-white elevated"
         style={{
           opacity: revealed ? 1 : 0,
           transform: revealed
@@ -137,7 +163,7 @@ export function HeroDashboard() {
             <div className="w-2.5 h-2.5 rounded-full bg-[#e2e8f0]" />
             <div className="w-2.5 h-2.5 rounded-full bg-[#e2e8f0]" />
           </div>
-          <span className="flex-1 text-center text-[11px] text-[#94a3b8] select-none">Dashboard</span>
+          <span className="flex-1 text-center text-[11px] text-[#94a3b8] select-none">{dashboardTitle[locale]}</span>
         </div>
 
         <div className="flex min-h-[420px] sm:min-h-[460px]">
@@ -150,7 +176,7 @@ export function HeroDashboard() {
               <span className="text-sm font-semibold text-[#0a0a0a]">Dory</span>
             </div>
             <nav className="flex flex-col gap-0.5">
-              {sidebarItems.map((item) => (
+              {items.map((item) => (
                 <div
                   key={item.label}
                   className={`flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] transition-colors ${
@@ -171,10 +197,10 @@ export function HeroDashboard() {
             {/* Stats row */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
               {[
-                { label: "Total Doors", value: doors.toString(), color: "text-[#0a0a0a]" },
-                { label: "Collected", value: formatMoney(collected), color: "text-[#0a0a0a]" },
-                { label: "Occupancy", value: occupancy + "%", color: "text-[#22c55e]" },
-                { label: "Open Tickets", value: tickets.toString(), color: "text-brand-deep" },
+                { label: labels[0], value: doors.toString(), color: "text-[#0a0a0a]" },
+                { label: labels[1], value: formatMoney(collected), color: "text-[#0a0a0a]" },
+                { label: labels[2], value: occupancy + "%", color: "text-[#22c55e]" },
+                { label: labels[3], value: tickets.toString(), color: "text-brand-deep" },
               ].map((stat, i) => (
                 <div
                   key={stat.label}
@@ -193,8 +219,8 @@ export function HeroDashboard() {
 
             {/* Properties header */}
             <div className="flex items-center justify-between mb-3 px-1">
-              <h3 className="text-[13px] font-medium text-[#0a0a0a]">Properties</h3>
-              <span className="text-[11px] text-[#94a3b8]">4 properties</span>
+              <h3 className="text-[13px] font-medium text-[#0a0a0a]">{propertiesLabel[locale]}</h3>
+              <span className="text-[11px] text-[#94a3b8]">{propertiesCount[locale]}</span>
             </div>
 
             {/* Property rows */}
@@ -223,7 +249,7 @@ export function HeroDashboard() {
                   {/* Amount */}
                   <div className="hidden sm:block text-right mr-2">
                     <p className="text-[13px] font-medium text-[#0a0a0a] tabular-nums">{prop.collected}</p>
-                    <p className="text-[11px] text-[#94a3b8]">this month</p>
+                    <p className="text-[11px] text-[#94a3b8]">{thisMonth[locale]}</p>
                   </div>
 
                   {/* Status */}

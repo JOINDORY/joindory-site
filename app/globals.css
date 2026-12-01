@@ -57,8 +57,8 @@
 }
 
 :root {
-  /* Light foundation — clean white with depth from gradient spotlights */
-  --background: #ffffff;
+  /* Light foundation — off-white for depth, white cards float above */
+  --background: #FAFAFA;
   --foreground: #0a0a0a;
   --card: rgba(255, 255, 255, 0.7);
   --card-foreground: #0a0a0a;
@@ -295,4 +295,157 @@
 
 .animate-blink {
   animation: blink 1s step-end infinite;
+}
+
+/* ── Premium visual upgrades ───────────────────── */
+
+/* Animated gradient text — Vercel-style cycling colors */
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.text-gradient-animated {
+  background: linear-gradient(90deg, #014CFF, #2C91FF, #67D4FF, #4DB2FE, #014CFF);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 6s ease infinite;
+}
+
+/* Gradient accent line */
+.gradient-line {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #014CFF 20%, #67D4FF 50%, #014CFF 80%, transparent);
+  opacity: 0.4;
+}
+
+/* Elevated card — multi-layer shadow with blue tint */
+.elevated {
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04),
+              0 2px 4px rgba(50, 50, 93, 0.06),
+              0 13px 27px -5px rgba(50, 50, 93, 0.1);
+}
+
+/* Glow hover — visible blue glow on hover */
+.glow-hover {
+  transition: box-shadow 0.4s ease, transform 0.4s ease, border-color 0.3s ease;
+}
+.glow-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(1, 76, 255, 0.15);
+  box-shadow: 0 0 0 1px rgba(1, 76, 255, 0.08),
+              0 8px 30px rgba(1, 76, 255, 0.12),
+              0 4px 12px rgba(50, 50, 93, 0.08);
+}
+
+/* Button glow pulse on hover */
+.btn-glow {
+  position: relative;
+  overflow: visible;
+}
+.btn-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  opacity: 0;
+  z-index: -1;
+  filter: blur(20px);
+  transition: opacity 0.4s ease;
+}
+.btn-glow:hover::after {
+  opacity: 0.6;
+}
+
+/* Tilt card — interactive 3D hover with specular highlight */
+.tilt-card {
+  position: relative;
+  transition: transform 0.15s ease-out;
+  overflow: hidden;
+  will-change: transform;
+}
+.tilt-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    300px circle at var(--shine-x, 50%) var(--shine-y, 50%),
+    rgba(255, 255, 255, 0.4) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.tilt-card:hover::after {
+  opacity: 1;
+}
+
+/* Shimmer badge — animated shine sweep */
+@keyframes shimmer-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+.shimmer-badge {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer-badge::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  animation: shimmer-sweep 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Hero animated gradient blobs */
+@keyframes blob-drift-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(30px, -20px) scale(1.05); }
+  50% { transform: translate(-10px, 20px) scale(0.95); }
+  75% { transform: translate(20px, 10px) scale(1.02); }
+}
+@keyframes blob-drift-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(-20px, 15px) scale(0.98); }
+  50% { transform: translate(25px, -10px) scale(1.04); }
+  75% { transform: translate(-15px, -20px) scale(1.01); }
+}
+@keyframes blob-drift-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(15px, 25px) scale(1.03); }
+  66% { transform: translate(-25px, -15px) scale(0.97); }
+}
+.animate-blob-1 { animation: blob-drift-1 20s ease-in-out infinite; }
+.animate-blob-2 { animation: blob-drift-2 25s ease-in-out infinite; }
+.animate-blob-3 { animation: blob-drift-3 18s ease-in-out infinite; }
+
+/* Mesh gradient background — premium section bg */
+.mesh-gradient {
+  background-color: #FAFAFA;
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(1, 76, 255, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(103, 212, 255, 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 80%, rgba(44, 145, 255, 0.04) 0%, transparent 50%);
+}
+
+/* Text balance for headings */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .text-gradient-animated { animation: none; }
+  .glow-hover:hover { transform: none; }
+  .tilt-card { transition: none; }
+  .tilt-card:hover::after { opacity: 0; }
+  .animate-blob-1, .animate-blob-2, .animate-blob-3 { animation: none; }
+  .shimmer-badge::after { animation: none; }
 }
